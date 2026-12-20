@@ -1,3 +1,13 @@
+// Cinderwing Courier — an aurora canyon mail flight game built for make.fun's
+// best-flight-game bounty (2026-12-20). You fly a lantern-lit mail plane at dusk
+// through three sorties: threading aurora rings, dropping lantern crates onto
+// village pads against the crosswind, and a graded canyon runway landing.
+// The playable game lives in game/ as plain static files (Canvas 2D, synthesized
+// WebAudio, no network); this entrypoint hands game/ and screenshots/ to the
+// grader and writes the judge's dossier.json beside them.
+const ENTRY_TITLE = 'Cinderwing Courier';
+const ENTRY_TAGLINE = 'aurora canyon mail flight: rings, lantern drops, graded landing';
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +53,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${ENTRY_TITLE} (${ENTRY_TAGLINE}): dossier.json written to ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
